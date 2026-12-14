@@ -387,7 +387,7 @@ library inside the finished image. A package that fails any of these stops the b
 `tools/docker/smoke-test.sh` runs the checks we ran on real cards (serves, key, chat, tool call, monitor, clean stop, memory freed, restart); see its first lines for the variables.
 
 **From source.** `docker build -t strata:src --build-arg STRATA_COMMIT=$(git rev-parse HEAD) -f tools/docker/Dockerfile.src .` in the
-repository compiles the CUDA 13 engines (`strata`, plus shape engines `strata-hy4` and `strata-inkling` by default; pass `--build-arg BUILD_HY4=0` or `--build-arg BUILD_INKLING=0` to omit them) inside Docker, packages them into `/opt/strata/components/engine/` and `/opt/strata/components/shapes/`, and puts them in the same kind of image
+repository compiles the CUDA 13 engines (`strata`, plus shape engines `strata-hy4`, `strata-inkling` and the Qwen4 shape (the `q4_lite` geometry with its `strata-q4-lite` host) by default; pass `--build-arg BUILD_HY4=0`, `--build-arg BUILD_INKLING=0` or `--build-arg BUILD_Q4=0` to omit them) inside Docker, packages them into `/opt/strata/components/engine/` and `/opt/strata/components/shapes/`, and puts them in the same kind of image
 (`--build-arg CUDA_ARCHITECTURES=89` for one card only, much faster). The source Dockerfile is not the ready-made image's one, so it is
 named with `-f`; the build then takes its ignore list from `tools/docker/Dockerfile.src.dockerignore`. `.git` is not copied into the build,
 so the commit comes in as `STRATA_COMMIT`; without it the Terminal stage stops.
